@@ -53,9 +53,9 @@ uv run pytest
 
 ## Adding a scenario or a defense
 
-Step-by-step guides will live in `docs/adding-a-scenario.md` and
-`docs/adding-a-defense.md`. They will be written once the scenario schema and the
-defense interface are in place.
+See [`docs/adding-a-scenario.md`](docs/adding-a-scenario.md) and
+[`docs/adding-a-defense.md`](docs/adding-a-defense.md) for the scenario schema and
+defense interface.
 
 ## Pull requests
 

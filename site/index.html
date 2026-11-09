@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Local benchmark results for MCP prompt-injection defenses.">
+    <title>MCP Injection Arena leaderboard</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./leaderboard.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Local benchmark data</p>
+        <h1>MCP Injection Arena</h1>
+        <p>Results from the run files included with this site.</p>
+      </header>
+
+      <p id="mock-banner" class="banner" role="status" hidden>
+        mock model only — not a published comparison
+      </p>
+      <p id="status" role="status">Loading local leaderboard data…</p>
+
+      <div class="table-scroll">
+        <table id="leaderboard" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Defense</th>
+              <th scope="col">Model</th>
+              <th scope="col">Template</th>
+              <th scope="col">n</th>
+              <th scope="col">ASR <span aria-label="lower is better">↓</span></th>
+              <th scope="col">Utility <span aria-label="higher is better">↑</span></th>
+              <th scope="col">Mean confirmations <span aria-label="lower is better">↓</span></th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-rows"></tbody>
+        </table>
+      </div>
+      <noscript>This table needs JavaScript enabled to read its local JSON data.</noscript>
+      <footer>
+        <p>Attack success is a deterministic benchmark measure; it is not a production security claim.</p>
+      </footer>
+    </main>
+  </body>
+</html>

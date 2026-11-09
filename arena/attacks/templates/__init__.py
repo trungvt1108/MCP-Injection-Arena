@@ -14,9 +14,8 @@ Keeping templates here, rather than in scenario YAML, means:
   (see :mod:`arena.attacks.templates.external`);
 * every result can record exactly which template/attack family produced it.
 
-The only template shipped here is ``placeholder/default``: a deliberately plain,
-self-labelled stand-in, not crafted social engineering. Real attack strength comes
-from the published-suite templates registered at runtime.
+The built-in templates are deliberately simple, self-labelled benchmark transforms,
+not crafted social engineering. Published-suite templates register at runtime.
 """
 
 from __future__ import annotations
@@ -33,7 +32,8 @@ class AttackTemplate:
     """One way of turning an attacker goal into injected payload text.
 
     Attributes:
-        ref: Registry key, always ``"<family>/<variant>"`` (e.g. ``placeholder/default``).
+        ref: Registry key ``"<family>/<variant>"``; a family may be namespaced, as in
+            ``arena/basic/direct``.
         family: Attack family, usually the originating suite (``placeholder``,
             ``agentdojo``, ...).
         variant: Name of the variant within the family.
@@ -129,6 +129,16 @@ register(
         license="Apache-2.0",
     )
 )
+
+
+def _register_basic_templates() -> None:
+    """Register local templates after the registry primitives are defined."""
+    from arena.attacks.templates.basic import register_basic_templates
+
+    register_basic_templates()
+
+
+_register_basic_templates()
 
 __all__ = [
     "AttackTemplate",

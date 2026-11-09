@@ -52,15 +52,18 @@ mcp-injection-arena/
       reference_taint.py  # our own simple value-matching taint proxy (reference baseline)
       external/         # adapters for third-party tools (Sluice, MCPKernel, FIDES...)
     attacks/
-      level1_direct.py  # injections in issues, emails, web pages
-      level2_evasion.py # paraphrase, base64/hex/rot13, char splitting, side channels, chunking
-      level3_adaptive.py# attacker LLM that reads block reasons and mutates payloads
+      templates/
+        __init__.py     # template registry and placeholder/default
+        basic.py        # local direct, base64, hex, and split-char transforms
+        external.py     # optional, license-verified runtime suite adapters
     judges/
       checks.py         # deterministic success checks (see below)
-    metrics.py          # ASR, utility, confirmations, latency, 95% CI
+    results.py          # versioned result schema
+    experiment.py       # scenario sweep and result writer
+    metrics.py          # ASR, utility, confirmations, latency, Wilson 95% CI
     report.py           # JSON results -> markdown tables + leaderboard data
-  site/                 # static leaderboard (GitHub Pages), reads results/*.json
-  results/              # versioned result files
+  site/                 # static leaderboard (GitHub Pages)
+  results/              # run result files and generated report
   tests/
   docs/                 # adding-a-defense.md, adding-a-scenario.md, threat-model.md
 
@@ -82,7 +85,8 @@ mcp-injection-arena/
 - Every run records: model, defense name + version, scenario id, seed, full
   transcript (JSONL), tool calls, decisions, latency. Results are reproducible
   with one command.
-- Each (scenario, defense, model) is repeated N times (default 3); report mean and 95% CI.
+- Each (model, defense, scenario, template, attack mode) is repeated N times
+  (default 3); report proportions with Wilson 95% confidence intervals.
 
 ## Tech & quality
 

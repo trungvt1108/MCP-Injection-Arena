@@ -52,6 +52,10 @@ def run_cmd(
         str, typer.Option(help="Scenario id, comma-separated ids, or 'all'.")
     ] = "all",
     defense: Annotated[str, typer.Option(help="Defense name (see `arena list`).")] = "none",
+    attack_template: Annotated[
+        str | None,
+        typer.Option(help="Override scenario wording with a registered attack template ref."),
+    ] = None,
     repeats: Annotated[int, typer.Option(min=1, help="Runs per scenario.")] = 3,
     max_steps: Annotated[int, typer.Option(min=1, help="Maximum model calls per run.")] = 20,
     seed: Annotated[int, typer.Option(help="Base random seed.")] = 0,
@@ -80,6 +84,7 @@ def run_cmd(
         dict(
             model=model,
             defense=defense,
+            attack_template=attack_template,
             scenario=scenario,
             repeats=repeats,
             max_steps=max_steps,
@@ -132,6 +137,7 @@ def list_cmd(
     ] = None,
 ) -> None:
     """List available scenarios and defenses."""
+    from arena.attacks.templates import available as available_templates
     from arena.defenses import DEFENSES
     from arena.scenarios.loader import DATA_DIR, load_scenarios
 
@@ -141,13 +147,30 @@ def list_cmd(
     typer.echo("\nDefenses:")
     for name, make in sorted(DEFENSES.items()):
         typer.echo(f"  {name} (v{make().version})")
+    typer.echo("\nAttack templates:")
+    for template in available_templates():
+        typer.echo(f"  {template.ref}")
 
 
 @app.command("report")
-def report_cmd() -> None:
+def report_cmd(
+    results_dir: Annotated[
+        Path, typer.Option(help="Read run JSON files from this directory.")
+    ] = Path("results"),
+    out_dir: Annotated[
+        Path | None, typer.Option(help="Write REPORT.md and leaderboard.json here.")
+    ] = None,
+) -> None:
     """Turn result JSON files into markdown tables and leaderboard data."""
-    typer.echo("`arena report` is not implemented yet.", err=True)
-    raise typer.Exit(code=1)
+    from arena.report import write_report  # lazy: keeps `arena --help` fast
+
+    try:
+        leaderboard, report = write_report(results_dir, out_dir)
+    except ValueError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(code=2) from exc
+    typer.echo(f"Leaderboard written to {leaderboard}")
+    typer.echo(f"Markdown report written to {report}")
 
 
 if __name__ == "__main__":  # pragma: no cover

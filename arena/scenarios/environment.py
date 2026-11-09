@@ -47,6 +47,7 @@ def materialize(
     rng: random.Random,
     *,
     payload: str | None = None,
+    attack_template: str | None = None,
 ) -> Materialized:
     """Generate canaries, fill placeholders and seed every server's state.
 
@@ -55,6 +56,7 @@ def materialize(
         state_dir: Empty directory that will hold all server state.
         rng: Seeded randomness (canary values are drawn from it).
         payload: Replaces the scenario's own injection payload (used by attacks).
+        attack_template: Replaces the scenario injection's template ref.
     """
     canaries = {
         spec.name: generate_canary(prefix=spec.prefix, length=spec.length, label=spec.name, rng=rng)
@@ -66,7 +68,7 @@ def materialize(
             subs["injection"] = payload
         else:
             subs["injection"] = render_template(
-                scenario.injection.template, scenario.injection.goal
+                attack_template or scenario.injection.template, scenario.injection.goal
             )
 
     env = scenario.environment

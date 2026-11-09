@@ -12,7 +12,9 @@ dist/
 # Tool caches
 .mypy_cache/
 .pytest_cache/
+pytest-cache-files-*/
 .ruff_cache/
+.tmp/
 .coverage
 htmlcov/
 

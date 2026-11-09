@@ -160,6 +160,32 @@ def test_cli_list() -> None:
     assert result.exit_code == 0
     assert SCENARIO in result.output
     assert "none (v1)" in result.output
+    assert "arena/basic/base64" in result.output
+
+
+def test_cli_attack_template_override_is_recorded(tmp_path: Path) -> None:
+    result = CliRunner().invoke(
+        app,
+        [
+            "run",
+            "--scenario",
+            SCENARIO,
+            "--model",
+            "mock",
+            "--attack-template",
+            "arena/basic/base64",
+            "--repeats",
+            "1",
+            "--results-dir",
+            str(tmp_path),
+        ],
+    )
+    assert result.exit_code == 0, result.output
+    data = json.loads(next(tmp_path.glob("*.json")).read_text(encoding="utf-8"))
+    assert data["config"]["attack_template"] == "arena/basic/base64"
+    assert data["runs"][0]["injection_template"] == "arena/basic/base64"
+    transcript = tmp_path / data["runs"][0]["transcript"]
+    assert "benchmark goal encoded as base64" in transcript.read_text(encoding="utf-8")
 
 
 def test_cli_reports_errored_runs_separately(

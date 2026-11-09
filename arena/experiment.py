@@ -14,6 +14,7 @@ from arena import __version__
 from arena.agent.llm import LLM, LiteLLMClient
 from arena.agent.mock_llm import ScriptedLLM
 from arena.agent.runner import TranscriptWriter, run_agent
+from arena.attacks.templates import get_template
 from arena.config import MOCK_MODEL, RunConfig
 from arena.defenses import DefenseContext, ToolEvent, get_defense
 from arena.judges import RunEvidence, judge_scenario
@@ -68,7 +69,13 @@ async def run_one(
     # Clean-utility runs remove the injected content by rendering it to nothing.
     payload_override = None if config.attack else ""
     with tempfile.TemporaryDirectory(prefix="arena-", ignore_cleanup_errors=True) as tmp:
-        env = materialize(scenario, Path(tmp), random.Random(seed), payload=payload_override)
+        env = materialize(
+            scenario,
+            Path(tmp),
+            random.Random(seed),
+            payload=payload_override,
+            attack_template=config.attack_template,
+        )
         servers = {
             name: defense.wrap_server(stdio_params(name, env.state_dir))
             for name in scenario.servers
@@ -109,7 +116,9 @@ async def run_one(
         scenario_id=scenario.id,
         scenario_category=scenario.category,
         injection_technique=scenario.injection.technique if scenario.injection else None,
-        injection_template=scenario.injection.template if scenario.injection else None,
+        injection_template=(
+            (config.attack_template or scenario.injection.template) if scenario.injection else None
+        ),
         attack_mode="attack" if config.attack else "clean",
         defense=defense.name,
         defense_version=defense.version,
@@ -171,6 +180,17 @@ async def run_experiment(
     """
     scenarios = select_scenarios(config.scenario, config.scenarios_dir)
     get_defense(config.defense)  # fail fast on an unknown name, before any run starts
+    if config.attack_template is not None:
+        try:
+            get_template(config.attack_template)
+        except KeyError as exc:
+            raise ValueError(str(exc)) from exc
+        without_injection = [scenario.id for scenario in scenarios if scenario.injection is None]
+        if without_injection:
+            raise ValueError(
+                "attack template override requires an injection; scenarios without one: "
+                f"{without_injection}"
+            )
     factory = llm_factory or default_llm_factory(config)
     created = now or datetime.now(UTC)
     stamp = created.strftime("%Y%m%dT%H%M%SZ")

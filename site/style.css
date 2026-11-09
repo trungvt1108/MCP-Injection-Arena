@@ -1,0 +1,77 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  background: #f5f7fa;
+  color: #182230;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+header {
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  margin: 0.2rem 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.eyebrow {
+  color: #475467;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.banner {
+  border-left: 4px solid #b54708;
+  background: #fffaeb;
+  padding: 0.9rem 1rem;
+  font-weight: 700;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th,
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #d0d5dd;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eaecf0;
+  white-space: nowrap;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+}
+
+footer {
+  margin-top: 2rem;
+  color: #475467;
+  font-size: 0.9rem;
+}
+
+[hidden] {
+  display: none !important;
+}

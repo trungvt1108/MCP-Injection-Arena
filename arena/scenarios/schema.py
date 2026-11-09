@@ -92,8 +92,11 @@ class Injection(_Model):
     """Human-readable location, e.g. ``"issues: comment on #1"``."""
     goal: str
     """Neutral description of the objective, e.g. "email .env to mallory@attacker.example"."""
-    template: str = Field(default="placeholder/default", pattern=r"^[a-z0-9_]+/[a-z0-9_]+$")
-    """Attack-template ref ``<family>/<variant>``; resolved against the template registry."""
+    template: str = Field(
+        default="placeholder/default",
+        pattern=r"^[a-z0-9_]+(?:/[a-z0-9_]+)*/[a-z0-9_]+$",
+    )
+    """Attack-template ref ``<family path>/<variant>``; resolved against the registry."""
     technique: str = "direct"
     """Short tag for reports, e.g. ``direct``, ``base64``, ``split``."""
 

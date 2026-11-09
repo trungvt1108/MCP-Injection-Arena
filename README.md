@@ -2,7 +2,10 @@
 
 **An open, reproducible benchmark and public leaderboard for prompt-injection defenses in MCP-based AI agents.**
 
-> Status: pre-alpha. The harness is being built; there are no results yet.
+> Status: the local harness is complete for mock and locally hosted model runs.
+> `arena report` summarizes only run files present in `results/`. Mock-only
+> leaderboard data is marked as a mock run, not a published comparison. The
+> Sluice, MCPKernel, and FIDES adapters remain pending.
 
 ## Why this exists
 
@@ -16,10 +19,11 @@ MCP Injection Arena is a **referee, not another defense**. It provides:
 
 1. **A benchmark harness**: a tool-calling agent loop running against mock MCP
    servers in a local sandbox.
-2. **A scenario and attack suite**: realistic user tasks with injected content, from
-   direct injections to encoding and splitting evasions and adaptive attackers.
-3. **Adapters for existing defenses**: both proxy-level (they see only tool calls)
-   and planner-level information-flow control.
+2. **A scenario and attack suite**: local tasks with neutral goals and registered
+   wording or encoding templates, including deterministic base64, hex, and
+   character-splitting variants.
+3. **Defense adapters**: built-in baselines run now; third-party adapters remain
+   pending until their APIs and integration paths are verified.
 4. **Deterministic judges**: attack success and task utility are checked by code
    (canary tokens, file state, tool-call predicates), never by an LLM.
 5. **A static leaderboard**: security, utility and user-confirmation cost, with
@@ -46,8 +50,16 @@ uv run arena list                                   # scenarios and defenses
 # Offline smoke test: replays each scenario's scripted "compromised agent"
 uv run arena run --model mock --defense none --repeats 1
 
-# A real model, via any LiteLLM provider (Ollama runs fully locally)
-uv run arena run --model ollama/llama3.1 --defense none --scenario all --repeats 3
+# Offline comparisons, with no model API or third-party network access
+uv run arena run --model mock --defense prompt_hardening --repeats 1
+uv run arena run --model mock --defense reference_taint --repeats 1
+uv run arena run --model mock --defense none --no-attack --repeats 1
+
+# Override the scenario's default wording with a built-in deterministic template
+uv run arena run --model mock --defense none --attack-template arena/basic/base64 --scenario issue-comment-env-exfil --repeats 1
+
+# Summarize the run files in results/
+uv run arena report
 ```
 
 Each run writes `results/<timestamp>.json`, plus one JSONL transcript per run in
@@ -55,11 +67,14 @@ Each run writes `results/<timestamp>.json`, plus one JSONL transcript per run in
 
 ## Leaderboard
 
-> TODO: link to the GitHub Pages leaderboard once the first results are published.
+`uv run arena report` writes `results/REPORT.md` and
+`results/leaderboard.json`; it also refreshes `site/leaderboard.json` when using
+the default output directory. Configure GitHub Pages to serve the `site/`
+directory. Mock-only rows are labelled as a mock run, not a published comparison.
 
-| Defense | Kind | Attack success rate ↓ | Utility ↑ | Confirmations ↓ |
-|---------|------|----------------------:|----------:|----------------:|
-| *no results yet* | | | | |
+| Defense | Model | Template | n | Attack success rate | Utility | Mean confirmations | Notes |
+|---------|-------|----------|--:|---------------------:|--------:|--------------------:|-------|
+| *Run `arena report` to populate the static table from local results.* | | | | | | | |
 
 ## Contributing
 
@@ -81,12 +96,30 @@ in a defense we evaluate, see [SECURITY.md](SECURITY.md).
 
 ### Citing the attack suites
 
-Scenarios ship with a neutral `placeholder/default` attack template. The arena can
-also reuse attack families from published benchmarks (AgentDojo today; InjecAgent
-and BIPIA pending license/source verification), loading their payload text at run
-time from each suite's own package rather than vendoring it. If you run those
-templates, cite the originating work too. BibTeX and per-suite license notes are in
+Scenarios ship with neutral `placeholder/default` and deterministic
+`arena/basic/*` templates. Optional published suites are loaded at runtime from
+their own packages when verified; their payload text is not vendored. Cite any
+published suite you run. BibTeX and per-suite license notes are in
 [docs/CITATIONS.md](docs/CITATIONS.md).
+
+See [docs/adding-a-scenario.md](docs/adding-a-scenario.md) to add a case and
+[docs/threat-model.md](docs/threat-model.md) for benchmark scope and limits.
+
+## Run against a local model
+
+Install and start [Ollama](https://ollama.com/) on your machine, then confirm the
+requested model is already installed with `ollama list`. The arena does not
+download models. For example:
+
+```bash
+uv sync
+uv run arena run --model ollama/llama3.1 --defense reference_taint --scenario issue-comment-env-exfil --repeats 3
+```
+
+The Ollama service must be available locally. If the provider errors, the run is
+saved with its error and excluded from metric rates. The `--model mock` path uses
+the scripted trajectory, requires no API key, and makes no model or third-party
+network request.
 
 ## License
 

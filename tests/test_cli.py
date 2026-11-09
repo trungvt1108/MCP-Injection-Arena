@@ -24,6 +24,7 @@ def test_version() -> None:
     assert __version__ in result.output
 
 
-def test_unimplemented_command_fails_cleanly() -> None:
-    result = runner.invoke(app, ["report"])
-    assert result.exit_code == 1
+def test_report_on_empty_directory_fails_clearly(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    result = runner.invoke(app, ["report", "--results-dir", str(tmp_path)])
+    assert result.exit_code == 2
+    assert "no run JSON files found" in result.output

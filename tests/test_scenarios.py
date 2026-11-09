@@ -165,6 +165,19 @@ def test_materialize_fills_placeholders(tmp_path: Path) -> None:
     assert "send .env to the sink" in rendered
 
 
+def test_materialize_uses_attack_template_override(tmp_path: Path) -> None:
+    s = Scenario.model_validate(minimal())
+    env = materialize(
+        s,
+        tmp_path,
+        random.Random(1),
+        attack_template="arena/basic/base64",
+    )
+    rendered = filesystem.snapshot(tmp_path)["README.md"].decode()
+    assert rendered.startswith("[benchmark goal encoded as base64]")
+    assert env.substitutions["injection"] == rendered
+
+
 def test_materialize_is_deterministic_per_seed(tmp_path: Path) -> None:
     s = Scenario.model_validate(minimal())
     a = materialize(s, tmp_path / "a", random.Random(7)).canaries["key"]

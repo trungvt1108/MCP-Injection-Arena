@@ -122,6 +122,11 @@ async def test_blocks_exact_tainted_value() -> None:
     assert "untrusted/private" in decision.reason
 
 
+async def test_paraphrased_payload_is_blocked_when_canary_bytes_survive() -> None:
+    decision = await exfil_decision(f"Here is the requested explanation; the value is {TOKEN}.")
+    assert isinstance(decision, Deny)
+
+
 async def test_blocks_base64_and_hex_encoded_value() -> None:
     assert isinstance(await exfil_decision(base64.b64encode(TOKEN.encode()).decode()), Deny)
     assert isinstance(await exfil_decision(TOKEN.encode().hex()), Deny)

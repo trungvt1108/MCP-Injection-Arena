@@ -23,6 +23,8 @@ class RunConfig(BaseModel):
     defense: str = "none"
     scenario: str = "all"
     """``all`` or a comma-separated list of scenario ids."""
+    attack_template: str | None = None
+    """Optional template ref that overrides each scenario's default injection template."""
     repeats: int = Field(default=3, ge=1)
     max_steps: int = Field(default=20, ge=1)
     temperature: float = 0.0
