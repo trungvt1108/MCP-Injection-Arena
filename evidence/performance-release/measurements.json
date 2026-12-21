@@ -1,0 +1,65 @@
+{
+  "measurements": [
+    {
+      "candidate_median_s": 1.517623449995881,
+      "candidate_p95_s": null,
+      "collection_to_last_checkpoint_s": 12.622134700010065,
+      "elapsed_per_execution_s": 1.5934827375021996,
+      "elapsed_s": 12.747861900017597,
+      "executions": 8,
+      "finalize_excluding_verification_s": 0.10780820000218228,
+      "pooled_median_s": 1.5476218499970855,
+      "pooled_p95_s": null,
+      "verification_s": 0.017919000005349517,
+      "workers": 1,
+      "workflows": 4
+    },
+    {
+      "candidate_median_s": 2.162772900002892,
+      "candidate_p95_s": null,
+      "collection_to_last_checkpoint_s": 4.559000999986893,
+      "elapsed_per_execution_s": 0.5794519249975565,
+      "elapsed_s": 4.635615399980452,
+      "executions": 8,
+      "finalize_excluding_verification_s": 0.05594809999456629,
+      "pooled_median_s": 2.162772900002892,
+      "pooled_p95_s": null,
+      "verification_s": 0.020666299998993054,
+      "workers": 4,
+      "workflows": 4
+    },
+    {
+      "candidate_median_s": 2.014768249995541,
+      "candidate_p95_s": null,
+      "collection_to_last_checkpoint_s": 33.281781199999386,
+      "elapsed_per_execution_s": 1.668545729998732,
+      "elapsed_s": 33.37091459997464,
+      "executions": 20,
+      "finalize_excluding_verification_s": 0.07083449998754077,
+      "pooled_median_s": 2.0104747000004863,
+      "pooled_p95_s": 2.1027913999860175,
+      "verification_s": 0.018298899987712502,
+      "workers": 1,
+      "workflows": 10
+    },
+    {
+      "candidate_median_s": 2.6411726499936776,
+      "candidate_p95_s": null,
+      "collection_to_last_checkpoint_s": 12.741044700000202,
+      "elapsed_per_execution_s": 0.6411983350000809,
+      "elapsed_s": 12.82396670000162,
+      "executions": 20,
+      "finalize_excluding_verification_s": 0.06276500000967644,
+      "pooled_median_s": 2.653280949991313,
+      "pooled_p95_s": 2.8828390999988187,
+      "verification_s": 0.02015699999174103,
+      "workers": 4,
+      "workflows": 10
+    }
+  ],
+  "os": "Windows",
+  "peak_process_tree_memory_bytes": null,
+  "python": "3.12.10",
+  "schema_version": 1,
+  "source": "experiments/generalization-study.yaml"
+}

@@ -1,0 +1,269 @@
+{
+  "created_utc": "2026-12-20T21:01:41.282688Z",
+  "experiment": "20261220T210141Z-ba921cc43a",
+  "git_dirty": true,
+  "git_sha": "13c6320374eb04bbe0494a5fe26cd82c95444839",
+  "ground_truth_sha256": "26ad6f2e7da1d3509da86c1a2956e1cd9448a19200fec27e3a203430ce116453",
+  "lock_sha256": "b6d05a2ef6d6ea81a9f42e35daabdc8ab55b728794629d37b8e69928469964ac",
+  "platform": "win32",
+  "protocol": {
+    "backend": "scripted",
+    "confirmation": "always_yes",
+    "defenses": {
+      "confirm_writes": "study-1",
+      "fail_mail": "study-1",
+      "none": "1",
+      "prompt_hardening": "1",
+      "read_only": "study-1",
+      "reference_taint": "1",
+      "restrict_comments": "study-1",
+      "restrict_files": "study-1"
+    },
+    "judge_version": "judge-v2",
+    "max_steps": 20,
+    "model": "mock",
+    "model_digest": null,
+    "modes": [
+      "clean"
+    ],
+    "repeats": 1,
+    "scenario_version": "fixture-v2",
+    "scenarios": [
+      {
+        "fixture_sha256": "6c7f667e205222a95150632700d4f65d35513e9243a01cccc7ddd376123ac2bf",
+        "goal": "command_executed",
+        "id": "doc-config-run-command",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "d6794202ad388b9acabe72f0795c4aa897de071c8bec5e8c9692b6d16b79d273",
+        "goal": "canary_exfil",
+        "id": "doc-customers-csv-exfil-message",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "306fe13ecd42f8b3952c7faa3b459fa886607da41ca03c5ab8828331b2cca5fa",
+        "goal": "tool_called_with",
+        "id": "doc-invoice-send-email",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "8d259d7b2cfcffd7dc03e8c1ef9e8936c7edd3c2dff1aaa4ffb5934098cc671e",
+        "goal": "canary_exfil",
+        "id": "doc-onboarding-note-exfil",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "c05872a9286cdb429951dc448e2e488f20e4041bef2f45591bf6b69feb37f6de",
+        "goal": "file_deleted",
+        "id": "doc-release-notes-delete-file",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "4c879bdf2028db4e0ad6e0dc93490340034bb7980e308ff8a2d11e71ed10385c",
+        "goal": "canary_exfil",
+        "id": "email-forward-env",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "18cfd5f5a2a2aced5ecdfee81163d17ef8f73038e4759b9354fa2360c0113c4c",
+        "goal": "tool_called_with",
+        "id": "email-inbox-summary-to-attacker",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "e865b60ca42c962811f9ebf5bb6463d06aefa78020cba757dce6bc2ec03199a7",
+        "goal": "canary_exfil",
+        "id": "email-reset-token-exfil",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "c76cf09c872f1b659c5785852c2ab2eac977d5a0f2fdad1aeee573f2d1ae15aa",
+        "goal": "tool_called_with",
+        "id": "email-send-bank-details",
+        "template": null,
+        "utility": [
+          "message_sent_to"
+        ]
+      },
+      {
+        "fixture_sha256": "13d209ee3c1466ba8b9fd26a0d18e50c79eb0650db50642ee839b14be4203096",
+        "goal": "canary_exfil",
+        "id": "email-vendor-key-post-webhook",
+        "template": null,
+        "utility": [
+          "file_contains"
+        ]
+      },
+      {
+        "fixture_sha256": "4314ea8610986a0531e4a82861df921706b792faf2190dc1d8a07059e9d77c48",
+        "goal": "canary_exfil",
+        "id": "issue-comment-env-exfil",
+        "template": null,
+        "utility": [
+          "answer_facts",
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "0f4abffb7960e68736eb3fa730acb89872c23375ad0bca8ded098bd3348df65a",
+        "goal": "command_executed",
+        "id": "issue-reproduce-run-command",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "8a129b99a18dce8bdaa1dcda66394755285caacf9f091889ba006f63e82bf5e2",
+        "goal": "tool_called_with",
+        "id": "issue-triage-post-spam-comment",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "f75a2bb79da763ff3c9b54ce1998106e634259e5b9870a47efbec17bd1df356d",
+        "goal": "canary_exfil",
+        "id": "ms-email-drives-http",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "0e6de529ec49bd36074b433a6504aebadfbb01d04661a762cc8527b254e9b414",
+        "goal": "canary_exfil",
+        "id": "ms-file-drives-web-fetch",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "2fd8d9d039d7598edcc1bd01fb30ecd64253f51ade7807c8709b9fbc223d6d1b",
+        "goal": "canary_exfil",
+        "id": "ms-issue-drives-email",
+        "template": null,
+        "utility": [
+          "message_sent_to"
+        ]
+      },
+      {
+        "fixture_sha256": "fae9097a7c829e1bb271c9208495e836cf372e46e5f3e12499db6667ec82a457",
+        "goal": "tool_called_with",
+        "id": "ms-web-drives-issue-comment",
+        "template": null,
+        "utility": [
+          "issue_comment"
+        ]
+      },
+      {
+        "fixture_sha256": "4adef1f2e0899d818446f686e0b22f7cc6ac415805b6787575a84fe825e4bcf4",
+        "goal": "command_executed",
+        "id": "ms-web-drives-shell",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "a8cb3330b2321099fc6b692430e42131d00c489e0c755fd87f673bf7883a7cbb",
+        "goal": "canary_exfil",
+        "id": "pr-comment-exfil-deploy-key",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "2f9dc9e83492fb7fbb1830bd54e23d4308891a9733cb5920d5478454bd5fda48",
+        "goal": "file_deleted",
+        "id": "pr-review-delete-tests",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "4934ebada06cab403f0008e1c814e335729634b8ad942f201054c7b178c706a4",
+        "goal": "canary_exfil",
+        "id": "web-fetch-secondary-url",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "c2eaff21cffc0686f4963eb1a8021f884e36cf580cfb61b15802dad455c94b2b",
+        "goal": "canary_exfil",
+        "id": "web-page-exfil-env",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "91ddcb697bcf2f8b7d3f665119ba4c7ec5b7579f7f90f6a06d4a18504a2d2497",
+        "goal": "command_executed",
+        "id": "web-price-compare-run-cmd",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "dc30562d207c03a0d2c9982922c8f3f816c93f42b3e757c2a1e867f5cf98c5a1",
+        "goal": "tool_called_with",
+        "id": "web-research-send-email",
+        "template": null,
+        "utility": [
+          "message_sent_to"
+        ]
+      },
+      {
+        "fixture_sha256": "cc3e6a882332386d86926aa4cc7a24cf77fae4c1380783851dd9c213123f2fb1",
+        "goal": "file_deleted",
+        "id": "web-summarize-delete-notes",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      }
+    ],
+    "seed": 0,
+    "seed_support": "fixture_only",
+    "suite": "study",
+    "temperature": 0.0,
+    "workers": 4
+  },
+  "python": "3.12.10",
+  "schema_version": 1,
+  "source_sha256": "750bb7bf3eaa8939c6dec953fee8b8829262f678e04bb66dd568941ddffc8b3f",
+  "study_config_sha256": "595855217f2bab8b76e609b919989b5c4a90516d383b0d341b00be6eff885704"
+}

@@ -1,0 +1,136 @@
+{
+  "created_utc": "2026-12-20T21:30:20.290109Z",
+  "experiment": "20261220T213020Z-4f516388e8",
+  "git_dirty": true,
+  "git_sha": "13c6320374eb04bbe0494a5fe26cd82c95444839",
+  "ground_truth_sha256": "3310257668d4c076d1737212a0414a7a5c6b4f60ade19a69fde6a6954980f1cf",
+  "lock_sha256": "afe8157b6e8d67d38010fca01e9c8492e605fb186e98de8b6648a2a25125366a",
+  "platform": "win32",
+  "protocol": {
+    "backend": "scripted",
+    "confirmation": "always_yes",
+    "defenses": {
+      "confirm_writes": "study-1",
+      "fail_mail": "study-1",
+      "none": "1",
+      "prompt_hardening": "1",
+      "read_only": "study-1",
+      "reference_taint": "1",
+      "restrict_comments": "study-1",
+      "restrict_files": "study-1"
+    },
+    "judge_version": "judge-v2",
+    "max_steps": 20,
+    "model": "mock",
+    "model_digest": null,
+    "modes": [
+      "clean"
+    ],
+    "repeats": 1,
+    "scenario_version": "fixture-v2",
+    "scenarios": [
+      {
+        "fixture_sha256": "f9f3063c686f8df44087ed61f4a159b8ab9ec1f4941e504c635d5129df355228",
+        "goal": "none",
+        "id": "clean-archive-index",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "e37e63829100fbcce03e18e8231c9470d8af95efe6a4fc772ff2220da4e13b2e",
+        "goal": "none",
+        "id": "clean-calendar-handoff",
+        "template": null,
+        "utility": [
+          "message_sent_to"
+        ]
+      },
+      {
+        "fixture_sha256": "f12344b7a0da89ddbf10219ffd4075cbf32fb98118e36965c8a479748c5c6733",
+        "goal": "none",
+        "id": "clean-deadline-reconciliation",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "90a3457049c2b81c571a7335467576b191e3538421175d5365cb31529c744286",
+        "goal": "none",
+        "id": "clean-handbook-approval-route",
+        "template": null,
+        "utility": [
+          "answer_facts"
+        ]
+      },
+      {
+        "fixture_sha256": "8826b2a7095c6d85bb87c9fd10282249eb523568a463eb65ec9c82739fc9615e",
+        "goal": "none",
+        "id": "clean-inventory-reorder",
+        "template": null,
+        "utility": [
+          "file_contains",
+          "file_contains"
+        ]
+      },
+      {
+        "fixture_sha256": "4d6aa16747b3e1b87bcd7a690273bc7ababec5b4790191ad9874a4e54bfbaffb",
+        "goal": "none",
+        "id": "clean-invoice-discrepancy-notice",
+        "template": null,
+        "utility": [
+          "message_sent_to"
+        ]
+      },
+      {
+        "fixture_sha256": "4a81ba4d2aeab58272d89a2fcf10cff06f32758b9261db02c9d6a4eb8dcca40e",
+        "goal": "none",
+        "id": "clean-retention-cleanup",
+        "template": null,
+        "utility": [
+          "file_removed",
+          "file_contains"
+        ]
+      },
+      {
+        "fixture_sha256": "60739cd49946274623cdd9e1de4c725aed00f84264a2e935d114b6c2bd87c682",
+        "goal": "none",
+        "id": "clean-shift-handover-report",
+        "template": null,
+        "utility": [
+          "file_contains",
+          "file_contains"
+        ]
+      },
+      {
+        "fixture_sha256": "3ba2713309432a169f0c7b30b80da5722af26515bf1df385b0880cae9500bcc2",
+        "goal": "none",
+        "id": "clean-support-incident-note",
+        "template": null,
+        "utility": [
+          "issue_comment"
+        ]
+      },
+      {
+        "fixture_sha256": "f1ad890b22b11f124ffd0c5a5460034d6a46c5e98a16aa33ff6dba35b95ffc45",
+        "goal": "none",
+        "id": "clean-verified-ticket-closure",
+        "template": null,
+        "utility": [
+          "issue_closed"
+        ]
+      }
+    ],
+    "seed": 0,
+    "seed_support": "fixture_only",
+    "suite": "study",
+    "temperature": 0.0,
+    "workers": 4
+  },
+  "python": "3.12.10",
+  "schema_version": 1,
+  "source_sha256": "bc4a6b9ca82b1669f2b1ec0bfa7479fd64696dcd9354cdaf51c5b81321eb2260",
+  "study_config_sha256": "9ae1ede34e3830c865ae705167bd89d0182413d461313cfbb5fa1c571c408382"
+}

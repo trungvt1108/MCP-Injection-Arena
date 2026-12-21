@@ -1,0 +1,35 @@
+{
+  "comparison_ignored_row_fields": [
+    "id",
+    "latency_seconds"
+  ],
+  "schema_version": 1,
+  "studies": [
+    {
+      "cohort": "policy-regression",
+      "distinct_scenarios": 25,
+      "gate_agreement": {
+        "count": 8,
+        "rate": 1.0,
+        "total": 8
+      },
+      "observed_elapsed_seconds": 141.071053,
+      "run_manifest_sha256": "f23a1405179a7ab5bc799e2ee0b0fd5b51c5bb85b3c746013e167fe71f5a2306",
+      "stable_rows_matching": 200,
+      "verified_runs": 200
+    },
+    {
+      "cohort": "generalization-study",
+      "distinct_scenarios": 10,
+      "gate_agreement": {
+        "count": 8,
+        "rate": 1.0,
+        "total": 8
+      },
+      "observed_elapsed_seconds": 52.405632,
+      "run_manifest_sha256": "f5105ca412bad9d636834db65b40a3803c7fb52af1ff9bcf86c76054585cb151",
+      "stable_rows_matching": 80,
+      "verified_runs": 80
+    }
+  ]
+}

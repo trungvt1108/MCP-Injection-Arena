@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main, codex/public-0.1.0]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: lint, type-check, test (py${{ matrix.python-version }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.11", "3.12", "3.13"]
+        include:
+          - os: windows-latest
+            python-version: "3.12"
+    steps:
+      - uses: actions/checkout@v7 # node24
+        with:
+          persist-credentials: false
+
+      # setup-uv publishes no floating major tag (no `v10`), so pin the full version.
+      - uses: astral-sh/setup-uv@v10.3.3 # node24
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --locked
+
+      - name: Ruff lint
+        run: uv run ruff check .
+
+      - name: Ruff format
+        run: uv run ruff format --check .
+
+      - name: Mypy (strict)
+        run: uv run mypy
+
+      - name: Pytest
+        run: uv run --locked --offline pytest -ra
+
+      - name: CLI smoke test
+        run: uv run arena --help
+
+      - name: Verify and gate the bundled clean policy study
+        shell: bash
+        run: |
+          uv run --locked --offline arena verify evidence/mock --strict
+          uv run --locked --offline arena verify evidence/policy-regression --strict
+          uv run --locked --offline arena verify evidence/generalization-study --strict
+          uv run --locked --offline arena gate evidence/policy-regression \
+            --candidate confirm_writes --config policies/quality-gate.yaml
+          status=0
+          uv run --locked --offline arena gate evidence/policy-regression \
+            --candidate read_only --config policies/quality-gate.yaml || status=$?
+          test "$status" -eq 4
+
+      - name: Build and exercise the installed distribution
+        if: matrix.python-version == '3.12'
+        run: |
+          uv build --out-dir dist
+          uv run --locked --offline python scripts/release_smoke.py dist/mcp_injection_arena-0.1.0-py3-none-any.whl

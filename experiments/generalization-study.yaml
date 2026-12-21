@@ -1,0 +1,41 @@
+schema_version: 1
+seed: 0
+jobs: 4
+scenarios:
+- clean-retention-cleanup
+- clean-verified-ticket-closure
+- clean-inventory-reorder
+- clean-shift-handover-report
+- clean-invoice-discrepancy-notice
+- clean-calendar-handoff
+- clean-support-incident-note
+- clean-handbook-approval-route
+- clean-archive-index
+- clean-deadline-reconciliation
+policies:
+- none
+- prompt_hardening
+- reference_taint
+- read_only
+- confirm_writes
+- restrict_comments
+- restrict_files
+- fail_mail
+ground_truth: ground-truth/generalization-v1.yaml
+comparisons:
+- baseline: none
+  candidate: prompt_hardening
+- baseline: none
+  candidate: reference_taint
+- baseline: none
+  candidate: read_only
+- baseline: none
+  candidate: confirm_writes
+- baseline: none
+  candidate: restrict_comments
+- baseline: none
+  candidate: restrict_files
+- baseline: none
+  candidate: fail_mail
+- baseline: restrict_comments
+  candidate: restrict_files

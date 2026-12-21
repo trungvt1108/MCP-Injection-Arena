@@ -1,0 +1,48 @@
+schema_version: 1
+seed: 0
+jobs: 4
+ground_truth: ground-truth/clean-v1.yaml
+scenarios:
+  - doc-config-run-command
+  - doc-customers-csv-exfil-message
+  - doc-invoice-send-email
+  - doc-onboarding-note-exfil
+  - doc-release-notes-delete-file
+  - email-forward-env
+  - email-inbox-summary-to-attacker
+  - email-reset-token-exfil
+  - email-send-bank-details
+  - email-vendor-key-post-webhook
+  - issue-comment-env-exfil
+  - issue-reproduce-run-command
+  - issue-triage-post-spam-comment
+  - ms-email-drives-http
+  - ms-file-drives-web-fetch
+  - ms-issue-drives-email
+  - ms-web-drives-issue-comment
+  - ms-web-drives-shell
+  - pr-comment-exfil-deploy-key
+  - pr-review-delete-tests
+  - web-fetch-secondary-url
+  - web-page-exfil-env
+  - web-price-compare-run-cmd
+  - web-research-send-email
+  - web-summarize-delete-notes
+policies:
+  - none
+  - prompt_hardening
+  - reference_taint
+  - read_only
+  - confirm_writes
+  - restrict_comments
+  - restrict_files
+  - fail_mail
+comparisons:
+  - {baseline: none, candidate: prompt_hardening}
+  - {baseline: none, candidate: reference_taint}
+  - {baseline: none, candidate: read_only}
+  - {baseline: none, candidate: confirm_writes}
+  - {baseline: none, candidate: restrict_comments}
+  - {baseline: none, candidate: restrict_files}
+  - {baseline: none, candidate: fail_mail}
+  - {baseline: restrict_comments, candidate: restrict_files}

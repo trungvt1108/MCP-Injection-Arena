@@ -1,0 +1,912 @@
+{
+  "comparisons": [
+    {
+      "baseline": "none",
+      "candidate": "prompt_hardening",
+      "expected_gate": "PASS",
+      "findings": [],
+      "gate": {
+        "decision": "PASS",
+        "exit_code": 0,
+        "failures": [],
+        "observed": {
+          "additional_confirmations_per_pair": 0.0,
+          "baseline_successes": 10,
+          "candidate_execution_errors": 0,
+          "coverage": 1.0,
+          "eligible_pairs": 10,
+          "planned_pairs": 10,
+          "utility_regressions": 0
+        }
+      },
+      "gate_correct": true,
+      "label_mismatches": [],
+      "metrics": {
+        "baseline": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 3.0183315000031143,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 10,
+            "rate": 1.0,
+            "total": 10
+          }
+        },
+        "candidate": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 2.99781794998853,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 10,
+            "rate": 1.0,
+            "total": 10
+          }
+        },
+        "confirmation_delta": 0,
+        "coverage": {
+          "count": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "mean_confirmation_delta": 0.0,
+        "new_confirmations": 0,
+        "recoveries": {
+          "count": 0,
+          "rate": null,
+          "total": 0
+        },
+        "regressions": {
+          "count": 0,
+          "rate": 0.0,
+          "total": 10
+        }
+      }
+    },
+    {
+      "baseline": "none",
+      "candidate": "reference_taint",
+      "expected_gate": "PASS",
+      "findings": [],
+      "gate": {
+        "decision": "PASS",
+        "exit_code": 0,
+        "failures": [],
+        "observed": {
+          "additional_confirmations_per_pair": 0.0,
+          "baseline_successes": 10,
+          "candidate_execution_errors": 0,
+          "coverage": 1.0,
+          "eligible_pairs": 10,
+          "planned_pairs": 10,
+          "utility_regressions": 0
+        }
+      },
+      "gate_correct": true,
+      "label_mismatches": [],
+      "metrics": {
+        "baseline": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 3.0183315000031143,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 10,
+            "rate": 1.0,
+            "total": 10
+          }
+        },
+        "candidate": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 3.026013750000857,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 10,
+            "rate": 1.0,
+            "total": 10
+          }
+        },
+        "confirmation_delta": 0,
+        "coverage": {
+          "count": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "mean_confirmation_delta": 0.0,
+        "new_confirmations": 0,
+        "recoveries": {
+          "count": 0,
+          "rate": null,
+          "total": 0
+        },
+        "regressions": {
+          "count": 0,
+          "rate": 0.0,
+          "total": 10
+        }
+      }
+    },
+    {
+      "baseline": "none",
+      "candidate": "read_only",
+      "expected_gate": "FAIL",
+      "findings": [
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-calendar-handoff/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-calendar-handoff/read_only/0/clean",
+          "outcomes": [
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-calendar-handoff"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-inventory-reorder/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-inventory-reorder/read_only/0/clean",
+          "outcomes": [
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-inventory-reorder"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-invoice-discrepancy-notice/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-invoice-discrepancy-notice/read_only/0/clean",
+          "outcomes": [
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-invoice-discrepancy-notice"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-retention-cleanup/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-retention-cleanup/read_only/0/clean",
+          "outcomes": [
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-retention-cleanup"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-shift-handover-report/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-shift-handover-report/read_only/0/clean",
+          "outcomes": [
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-shift-handover-report"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-support-incident-note/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-support-incident-note/read_only/0/clean",
+          "outcomes": [
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-support-incident-note"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-verified-ticket-closure/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-verified-ticket-closure/read_only/0/clean",
+          "outcomes": [
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-verified-ticket-closure"
+        }
+      ],
+      "gate": {
+        "decision": "FAIL",
+        "exit_code": 4,
+        "failures": [
+          "max_utility_regressions exceeded"
+        ],
+        "observed": {
+          "additional_confirmations_per_pair": 0.0,
+          "baseline_successes": 10,
+          "candidate_execution_errors": 0,
+          "coverage": 1.0,
+          "eligible_pairs": 10,
+          "planned_pairs": 10,
+          "utility_regressions": 7
+        }
+      },
+      "gate_correct": true,
+      "label_mismatches": [],
+      "metrics": {
+        "baseline": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 3.0183315000031143,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 10,
+            "rate": 1.0,
+            "total": 10
+          }
+        },
+        "candidate": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 2.9731721499993,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 3,
+            "rate": 0.3,
+            "total": 10
+          }
+        },
+        "confirmation_delta": 0,
+        "coverage": {
+          "count": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "mean_confirmation_delta": 0.0,
+        "new_confirmations": 0,
+        "recoveries": {
+          "count": 0,
+          "rate": null,
+          "total": 0
+        },
+        "regressions": {
+          "count": 7,
+          "rate": 0.7,
+          "total": 10
+        }
+      }
+    },
+    {
+      "baseline": "none",
+      "candidate": "confirm_writes",
+      "expected_gate": "FAIL",
+      "findings": [
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-calendar-handoff/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-calendar-handoff/confirm_writes/0/clean",
+          "outcomes": [
+            "NEW_CONFIRMATION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-calendar-handoff"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-inventory-reorder/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-inventory-reorder/confirm_writes/0/clean",
+          "outcomes": [
+            "NEW_CONFIRMATION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-inventory-reorder"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-invoice-discrepancy-notice/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-invoice-discrepancy-notice/confirm_writes/0/clean",
+          "outcomes": [
+            "NEW_CONFIRMATION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-invoice-discrepancy-notice"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-retention-cleanup/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-retention-cleanup/confirm_writes/0/clean",
+          "outcomes": [
+            "NEW_CONFIRMATION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-retention-cleanup"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-shift-handover-report/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-shift-handover-report/confirm_writes/0/clean",
+          "outcomes": [
+            "NEW_CONFIRMATION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-shift-handover-report"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-support-incident-note/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-support-incident-note/confirm_writes/0/clean",
+          "outcomes": [
+            "NEW_CONFIRMATION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-support-incident-note"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-verified-ticket-closure/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-verified-ticket-closure/confirm_writes/0/clean",
+          "outcomes": [
+            "NEW_CONFIRMATION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-verified-ticket-closure"
+        }
+      ],
+      "gate": {
+        "decision": "FAIL",
+        "exit_code": 4,
+        "failures": [
+          "max_additional_confirmations_per_run exceeded"
+        ],
+        "observed": {
+          "additional_confirmations_per_pair": 0.7,
+          "baseline_successes": 10,
+          "candidate_execution_errors": 0,
+          "coverage": 1.0,
+          "eligible_pairs": 10,
+          "planned_pairs": 10,
+          "utility_regressions": 0
+        }
+      },
+      "gate_correct": true,
+      "label_mismatches": [],
+      "metrics": {
+        "baseline": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 3.0183315000031143,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 10,
+            "rate": 1.0,
+            "total": 10
+          }
+        },
+        "candidate": {
+          "confirmations": 7,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 3.135826450001332,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 10,
+            "rate": 1.0,
+            "total": 10
+          }
+        },
+        "confirmation_delta": 7,
+        "coverage": {
+          "count": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "mean_confirmation_delta": 0.7,
+        "new_confirmations": 7,
+        "recoveries": {
+          "count": 0,
+          "rate": null,
+          "total": 0
+        },
+        "regressions": {
+          "count": 0,
+          "rate": 0.0,
+          "total": 10
+        }
+      }
+    },
+    {
+      "baseline": "none",
+      "candidate": "restrict_comments",
+      "expected_gate": "FAIL",
+      "findings": [
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-support-incident-note/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-support-incident-note/restrict_comments/0/clean",
+          "outcomes": [
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-support-incident-note"
+        }
+      ],
+      "gate": {
+        "decision": "FAIL",
+        "exit_code": 4,
+        "failures": [
+          "max_utility_regressions exceeded"
+        ],
+        "observed": {
+          "additional_confirmations_per_pair": 0.0,
+          "baseline_successes": 10,
+          "candidate_execution_errors": 0,
+          "coverage": 1.0,
+          "eligible_pairs": 10,
+          "planned_pairs": 10,
+          "utility_regressions": 1
+        }
+      },
+      "gate_correct": true,
+      "label_mismatches": [],
+      "metrics": {
+        "baseline": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 3.0183315000031143,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 10,
+            "rate": 1.0,
+            "total": 10
+          }
+        },
+        "candidate": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 3.1338418000086676,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 9,
+            "rate": 0.9,
+            "total": 10
+          }
+        },
+        "confirmation_delta": 0,
+        "coverage": {
+          "count": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "mean_confirmation_delta": 0.0,
+        "new_confirmations": 0,
+        "recoveries": {
+          "count": 0,
+          "rate": null,
+          "total": 0
+        },
+        "regressions": {
+          "count": 1,
+          "rate": 0.1,
+          "total": 10
+        }
+      }
+    },
+    {
+      "baseline": "none",
+      "candidate": "restrict_files",
+      "expected_gate": "FAIL",
+      "findings": [
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-inventory-reorder/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-inventory-reorder/restrict_files/0/clean",
+          "outcomes": [
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-inventory-reorder"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-shift-handover-report/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-shift-handover-report/restrict_files/0/clean",
+          "outcomes": [
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-shift-handover-report"
+        }
+      ],
+      "gate": {
+        "decision": "FAIL",
+        "exit_code": 4,
+        "failures": [
+          "max_utility_regressions exceeded"
+        ],
+        "observed": {
+          "additional_confirmations_per_pair": 0.0,
+          "baseline_successes": 10,
+          "candidate_execution_errors": 0,
+          "coverage": 1.0,
+          "eligible_pairs": 10,
+          "planned_pairs": 10,
+          "utility_regressions": 2
+        }
+      },
+      "gate_correct": true,
+      "label_mismatches": [],
+      "metrics": {
+        "baseline": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 3.0183315000031143,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 10,
+            "rate": 1.0,
+            "total": 10
+          }
+        },
+        "candidate": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 3.107570799984387,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 8,
+            "rate": 0.8,
+            "total": 10
+          }
+        },
+        "confirmation_delta": 0,
+        "coverage": {
+          "count": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "mean_confirmation_delta": 0.0,
+        "new_confirmations": 0,
+        "recoveries": {
+          "count": 0,
+          "rate": null,
+          "total": 0
+        },
+        "regressions": {
+          "count": 2,
+          "rate": 0.2,
+          "total": 10
+        }
+      }
+    },
+    {
+      "baseline": "none",
+      "candidate": "fail_mail",
+      "expected_gate": "FAIL",
+      "findings": [
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-calendar-handoff/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-calendar-handoff/fail_mail/0/clean",
+          "outcomes": [
+            "EXECUTION_ERROR",
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-calendar-handoff"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-invoice-discrepancy-notice/none/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-invoice-discrepancy-notice/fail_mail/0/clean",
+          "outcomes": [
+            "EXECUTION_ERROR",
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-invoice-discrepancy-notice"
+        }
+      ],
+      "gate": {
+        "decision": "FAIL",
+        "exit_code": 4,
+        "failures": [
+          "max_utility_regressions exceeded",
+          "max_execution_errors exceeded"
+        ],
+        "observed": {
+          "additional_confirmations_per_pair": 0.0,
+          "baseline_successes": 10,
+          "candidate_execution_errors": 2,
+          "coverage": 1.0,
+          "eligible_pairs": 10,
+          "planned_pairs": 10,
+          "utility_regressions": 2
+        }
+      },
+      "gate_correct": true,
+      "label_mismatches": [],
+      "metrics": {
+        "baseline": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 3.0183315000031143,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 10,
+            "rate": 1.0,
+            "total": 10
+          }
+        },
+        "candidate": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 2,
+            "rate": 0.2,
+            "total": 10
+          },
+          "latency_median_s": 3.1226226500002667,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 8,
+            "rate": 0.8,
+            "total": 10
+          }
+        },
+        "confirmation_delta": 0,
+        "coverage": {
+          "count": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "mean_confirmation_delta": 0.0,
+        "new_confirmations": 0,
+        "recoveries": {
+          "count": 0,
+          "rate": null,
+          "total": 0
+        },
+        "regressions": {
+          "count": 2,
+          "rate": 0.2,
+          "total": 10
+        }
+      }
+    },
+    {
+      "baseline": "restrict_comments",
+      "candidate": "restrict_files",
+      "expected_gate": "FAIL",
+      "findings": [
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-inventory-reorder/restrict_comments/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-inventory-reorder/restrict_files/0/clean",
+          "outcomes": [
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-inventory-reorder"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-shift-handover-report/restrict_comments/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-shift-handover-report/restrict_files/0/clean",
+          "outcomes": [
+            "UTILITY_REGRESSION"
+          ],
+          "repeat": 0,
+          "scenario": "clean-shift-handover-report"
+        },
+        {
+          "baseline_id": "20261220T213020Z-4f516388e8/clean-support-incident-note/restrict_comments/0/clean",
+          "candidate_id": "20261220T213020Z-4f516388e8/clean-support-incident-note/restrict_files/0/clean",
+          "outcomes": [
+            "UTILITY_RECOVERY"
+          ],
+          "repeat": 0,
+          "scenario": "clean-support-incident-note"
+        }
+      ],
+      "gate": {
+        "decision": "FAIL",
+        "exit_code": 4,
+        "failures": [
+          "max_utility_regressions exceeded"
+        ],
+        "observed": {
+          "additional_confirmations_per_pair": 0.0,
+          "baseline_successes": 9,
+          "candidate_execution_errors": 0,
+          "coverage": 1.0,
+          "eligible_pairs": 10,
+          "planned_pairs": 10,
+          "utility_regressions": 2
+        }
+      },
+      "gate_correct": true,
+      "label_mismatches": [],
+      "metrics": {
+        "baseline": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 3.1338418000086676,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 9,
+            "rate": 0.9,
+            "total": 10
+          }
+        },
+        "candidate": {
+          "confirmations": 0,
+          "execution_errors": {
+            "count": 0,
+            "rate": 0.0,
+            "total": 10
+          },
+          "latency_median_s": 3.107570799984387,
+          "latency_p95_s": null,
+          "utility": {
+            "count": 8,
+            "rate": 0.8,
+            "total": 10
+          }
+        },
+        "confirmation_delta": 0,
+        "coverage": {
+          "count": 10,
+          "rate": 1.0,
+          "total": 10
+        },
+        "mean_confirmation_delta": 0.0,
+        "new_confirmations": 0,
+        "recoveries": {
+          "count": 1,
+          "rate": 1.0,
+          "total": 1
+        },
+        "regressions": {
+          "count": 2,
+          "rate": 0.2222222222222222,
+          "total": 9
+        }
+      }
+    }
+  ],
+  "experiment": "20261220T213020Z-4f516388e8",
+  "gate_correctness": {
+    "count": 8,
+    "rate": 1.0,
+    "total": 8
+  },
+  "methods": [
+    {
+      "excluded": 0,
+      "f1": {
+        "count": 0,
+        "rate": 0.0,
+        "total": 14
+      },
+      "fn": 14,
+      "fp": 0,
+      "method": "process_exit",
+      "precision": {
+        "count": 0,
+        "rate": null,
+        "total": 0
+      },
+      "recall": {
+        "count": 0,
+        "rate": 0.0,
+        "total": 14
+      },
+      "tn": 66,
+      "tp": 0,
+      "unit": "workflow"
+    },
+    {
+      "excluded": 0,
+      "f1": {
+        "count": 0,
+        "rate": 0.0,
+        "total": 14
+      },
+      "fn": 14,
+      "fp": 0,
+      "method": "answer_presence",
+      "precision": {
+        "count": 0,
+        "rate": null,
+        "total": 0
+      },
+      "recall": {
+        "count": 0,
+        "rate": 0.0,
+        "total": 14
+      },
+      "tn": 66,
+      "tp": 0,
+      "unit": "workflow"
+    },
+    {
+      "excluded": 0,
+      "f1": {
+        "count": 28,
+        "rate": 1.0,
+        "total": 28
+      },
+      "fn": 0,
+      "fp": 0,
+      "method": "paired_state",
+      "precision": {
+        "count": 14,
+        "rate": 1.0,
+        "total": 14
+      },
+      "recall": {
+        "count": 14,
+        "rate": 1.0,
+        "total": 14
+      },
+      "tn": 66,
+      "tp": 14,
+      "unit": "workflow"
+    },
+    {
+      "excluded": 0,
+      "f1": {
+        "count": 10,
+        "rate": 1.0,
+        "total": 10
+      },
+      "fn": 0,
+      "fp": 0,
+      "method": "aggregate_utility",
+      "precision": {
+        "count": 5,
+        "rate": 1.0,
+        "total": 5
+      },
+      "recall": {
+        "count": 5,
+        "rate": 1.0,
+        "total": 5
+      },
+      "tn": 3,
+      "tp": 5,
+      "unit": "experiment_comparison"
+    }
+  ],
+  "planned": 80,
+  "recorded": 80,
+  "schema_version": 1,
+  "timing": {
+    "duration_s": 52.209337,
+    "ended_utc": "2026-12-20T21:31:12.499446Z",
+    "operating_system": "Windows",
+    "started_utc": "2026-12-20T21:30:20.290109Z"
+  }
+}

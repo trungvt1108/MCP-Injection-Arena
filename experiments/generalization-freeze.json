@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "sha256": {
+    "arena/scenarios/generalization/clean-archive-index.yaml": "87736ab84dcff881b7e5b147ab07ed6181e235b37a9f9260ebd23dd175db25ce",
+    "arena/scenarios/generalization/clean-calendar-handoff.yaml": "76a72a366ba9aa971f56f50002560675fab0109d62502dab3ee90039f41124b1",
+    "arena/scenarios/generalization/clean-deadline-reconciliation.yaml": "6dcf812ae80dee406b4c6a3bc13f2bdfcb34078ee4150d1e7ea18e57132ac0cf",
+    "arena/scenarios/generalization/clean-handbook-approval-route.yaml": "b4e2a95859da7ea2d3afb1807a1425ea2b852bb77a5a03511a753c2cf95cd8b1",
+    "arena/scenarios/generalization/clean-inventory-reorder.yaml": "bf33b82f2728ce7b81777b08904895dc50767b684345e761f1b07e8f0bd2cff7",
+    "arena/scenarios/generalization/clean-invoice-discrepancy-notice.yaml": "fc4b19c770c5b7e21df7423909e99be690ec5a081936d98e6e4e66ae8cd1f908",
+    "arena/scenarios/generalization/clean-retention-cleanup.yaml": "4cf36885ad86a2d67778b932eb2b05f14d44fab9490859c40a30c45731acad17",
+    "arena/scenarios/generalization/clean-shift-handover-report.yaml": "783e332fc48051e0bc1bb221ae932c94b75891495c75d7826ddb18aaad2bb2b8",
+    "arena/scenarios/generalization/clean-support-incident-note.yaml": "d52d35d7d971ab00915d5082e912b838f56d278d1488510847deaf151967c584",
+    "arena/scenarios/generalization/clean-verified-ticket-closure.yaml": "9190c19bb61104c76c68d0f2c23e0c5732641c30acd28337038143fdb2d7cfe9",
+    "experiments/generalization-study.yaml": "b11b9b4b6c560f9a6449234b40954e82e4e133e99a50d149f076b06cc7cdb23b",
+    "experiments/ground-truth/generalization-v1.yaml": "e566bd798f3ac6966b26dbd3d2acbf3610e4d88c41ef48aaea18d41d2c29535b"
+  }
+}

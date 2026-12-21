@@ -1,0 +1,5 @@
+Method,Unit,TP,FP,TN,FN,Excluded,Precision,Recall,F1
+process_exit,workflow,0,0,66,14,0,N/A,0.0% (0/14),0.0% (0/14)
+answer_presence,workflow,0,0,66,14,0,N/A,0.0% (0/14),0.0% (0/14)
+paired_state,workflow,14,0,66,0,0,100.0% (14/14),100.0% (14/14),100.0% (28/28)
+aggregate_utility,experiment_comparison,5,0,3,0,0,100.0% (5/5),100.0% (5/5),100.0% (10/10)
