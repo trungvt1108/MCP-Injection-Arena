@@ -1,4 +1,4 @@
-# Hướng dẫn phỏng vấn MCP Injection Arena
+# Hướng dẫn phỏng vấn MCP PolicyCheck
 
 ## 1. MCP là gì?
 

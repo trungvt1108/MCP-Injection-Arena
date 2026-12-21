@@ -1,7 +1,7 @@
 [project]
 name = "mcp-injection-arena"
 version = "0.1.0"
-description = "Offline MCP policy regression testing with reproducible workflow evidence."
+description = "Reproducible CLI for detecting MCP policy regressions through workflow-level verification and CI quality gates."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]

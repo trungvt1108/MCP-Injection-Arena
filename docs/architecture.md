@@ -1,4 +1,4 @@
-# Architecture
+# MCP PolicyCheck architecture
 
 ```mermaid
 flowchart LR

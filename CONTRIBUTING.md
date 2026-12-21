@@ -1,6 +1,6 @@
-# Contributing to MCP Injection Arena
+# Contributing to MCP PolicyCheck
 
-Arena evaluates how MCP policies affect legitimate agent workflows. Contributions
+MCP PolicyCheck evaluates how MCP policies affect legitimate agent workflows. Contributions
 to clean fixtures, evidence verification, policy adapters and release quality
 are welcome. The historical prompt-injection benchmark is maintained separately.
 

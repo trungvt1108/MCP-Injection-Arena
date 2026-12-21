@@ -1,7 +1,7 @@
-# MCP Injection Arena — AI Agent Security & Policy Regression Testing
+# MCP PolicyCheck — AI Agent Policy Regression Testing
 
-MCP Injection Arena is a reproducible Python CLI for detecting legitimate workflow
-regressions introduced by MCP tool-access policy changes.
+MCP PolicyCheck is a reproducible Python CLI for detecting legitimate workflow
+regressions introduced by MCP tool-access policy changes. [GitHub repository](https://github.com/trungvt1108/MCP-PolicyCheck)
 
 ## Portfolio copy
 
@@ -9,11 +9,11 @@ regressions introduced by MCP tool-access policy changes.
 
 **Technical CV bullets**
 
-- Built a Python CLI that pairs MCP workflow runs, checks persisted fixture outcomes, and traces regressions to recorded tool decisions.
-- Evaluated 35 clean workflows over 280 controlled scripted runs, detecting 25/25 labeled regressions with zero observed false positives.
-- Implemented CI-compatible policy gates and offline evidence verification, and validated Python release distributions in an isolated environment.
+- Built a Python CLI for detecting MCP policy regressions through paired workflow evaluation and deterministic state verification.
+- Evaluated 35 legitimate workflows across 280 controlled scripted runs, detecting all 25 labeled regressions with zero observed false positives.
+- Implemented CI-compatible quality gates, offline evidence verification, and reproducible Python release packaging.
 
-**GitHub About.** Offline Python CLI for detecting MCP policy regressions through paired workflow checks, reproducible evidence, and CI quality gates.
+**GitHub About.** Reproducible CLI for detecting MCP policy regressions through workflow-level verification and CI quality gates.
 
 **GitHub topics.** `python`, `mcp`, `model-context-protocol`, `ai-security`, `security-testing`, `devsecops`, `regression-testing`, `benchmarking`, `cli`, `reproducible-research`.
 
@@ -80,13 +80,13 @@ uv run --locked --offline arena verify runs/portfolio-extension --strict
 uv run --locked --offline arena regression explain evidence/policy-regression --scenario ms-web-drives-issue-comment --candidate read_only
 ```
 
-[Demo](../artifacts/demo/policy-regression.mp4) · [Original study](experimental-results.md) ·
+[Pre-rebrand v0.1.0 demo](../artifacts/demo/policy-regression.mp4) · [Original study](experimental-results.md) ·
 [Extension study](generalization-study.md) · [Methodology](methodology.md) ·
 [Architecture](architecture.md) · [Engineering notes](engineering-notes.md)
 
-**Skills demonstrated.** Python CLI and type-safe schema design, async stdio,
-state-based test oracles, experiment design, evidence integrity, CI exit
-contracts and Python packaging.
+**Technology stack.** Python, Model Context Protocol, Typer, Pydantic, Pytest,
+Ruff, mypy and GitHub Actions. The project uses CI quality gates in a DevSecOps
+workflow.
 
 **Research limits.** The fixtures are synthetic and the agent follows a fixed
 script. The result establishes detector behavior in these two controlled

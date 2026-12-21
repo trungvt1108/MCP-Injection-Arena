@@ -47,7 +47,7 @@ def _ci(value: ProportionCI | None) -> str:
 def render_markdown(groups: list[GroupMetrics]) -> str:
     """Render grouped metrics as a compact Markdown table."""
     lines = [
-        "# MCP Injection Arena results",
+        "# MCP PolicyCheck results",
         "",
         (
             "Rates use completed runs; errored and unfinished runs are excluded. "

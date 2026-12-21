@@ -1,4 +1,4 @@
-"""MCP Injection Arena: an offline MCP workflow policy regression CLI."""
+"""MCP PolicyCheck: an offline MCP workflow policy regression CLI."""
 
 from importlib.metadata import PackageNotFoundError, version
 

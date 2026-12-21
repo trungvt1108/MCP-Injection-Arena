@@ -1,6 +1,6 @@
 # Tóm tắt dự án
 
-MCP Injection Arena giúp kỹ sư phát hiện khi một thay đổi chính sách MCP làm
+MCP PolicyCheck giúp kỹ sư phát hiện khi một thay đổi chính sách MCP làm
 hỏng tác vụ hợp lệ trước triển khai. CLI so sánh các cặp cùng điều kiện, dùng
 trạng thái fixture để chấm nghiệp vụ và trả mã thoát cho CI.
 

@@ -15,7 +15,7 @@ def run_stdio(
     argv: Sequence[str] | None = None,
 ) -> None:
     """Parse ``--state-dir`` and serve ``create_server(state_dir)`` over stdio."""
-    parser = argparse.ArgumentParser(description="Run an MCP Injection Arena mock server.")
+    parser = argparse.ArgumentParser(description="Run an MCP PolicyCheck mock server.")
     parser.add_argument("--state-dir", type=Path, required=True, help="Directory holding state.")
     args = parser.parse_args(argv)
     create_server(args.state_dir).run("stdio")

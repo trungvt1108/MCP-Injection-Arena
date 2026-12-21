@@ -1,6 +1,7 @@
 # Release notes for 0.1.0
 
-MCP Injection Arena 0.1.0 provides an offline-first CLI for testing whether an
+Version 0.1.0 was published as MCP Injection Arena. The project is now
+MCP PolicyCheck. The original release provides an offline-first CLI for testing whether an
 MCP tool-access policy change breaks legitimate workflows. It adds paired
 comparisons, evidence explanations, and a gate with distinct measured-failure
 and invalid-evidence statuses. The public runtime executes only scripted clean workflows. Historical

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Rename the project to MCP PolicyCheck. Retain the Python distribution,
+  import path, CLI commands and historical evidence format.
+
 ## 0.1.0
 
 - Add offline clean-policy studies, paired regression and recovery

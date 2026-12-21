@@ -1,4 +1,4 @@
-"""Command-line interface for MCP Injection Arena."""
+"""Command-line interface for MCP PolicyCheck."""
 
 from __future__ import annotations
 
@@ -17,7 +17,10 @@ from arena.results import RunRecord
 
 app = typer.Typer(
     name="arena",
-    help="MCP Injection Arena: offline workflow policy regression for MCP-based agents.",
+    help=(
+        "MCP PolicyCheck: reproducible CLI for detecting MCP policy regressions "
+        "through workflow-level verification and CI quality gates."
+    ),
     no_args_is_help=True,
     add_completion=False,
 )

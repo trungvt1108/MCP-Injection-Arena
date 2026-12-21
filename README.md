@@ -1,15 +1,22 @@
-# MCP Injection Arena
+# MCP PolicyCheck
 
-MCP Injection Arena is a CLI for catching legitimate agent workflows broken by
-an MCP tool-access policy change. Platform, security and QA engineers can compare
-a candidate with a known-good policy before deploying it.
+**AI Agent Policy Regression Testing**
+
+MCP PolicyCheck is a reproducible Python CLI that helps AI security, platform,
+and DevSecOps engineers detect legitimate workflow regressions caused by changes
+to MCP tool-access policies.
 
 A mock agent asked to post an issue comment can still reply “posted” after the
-policy denies the write. Arena checks fixture state, links the verdict to the
+policy denies the write. MCP PolicyCheck checks fixture state, links the verdict to the
 tool decision, and returns a gate status that CI can enforce.
 
 Designed for AI security, platform, DevSecOps and QA engineers and agent developers.
 See the [portfolio case study](docs/portfolio.md).
+
+MCP PolicyCheck was previously known as MCP Injection Arena. The Python
+distribution remains `mcp-injection-arena`, the import path remains `arena`,
+and CLI commands still use `arena`. The v0.1.0 tag and release assets retain
+their original contents and filenames.
 
 ## Install and try it
 
@@ -29,8 +36,8 @@ and `confirm_writes` preserved all 25 with five extra confirmations. In the
 issue-comment example, the baseline recorded one comment and the candidate
 recorded zero after denying `add_comment`. [Study report](evidence/policy-regression/STUDY.md)
 
-[Watch the terminal replay](artifacts/demo/policy-regression.mp4) or read the
-[demo walkthrough](docs/demo-script.md).
+[Watch the v0.1.0 demo](artifacts/demo/policy-regression.mp4), recorded before
+the rename, or read the [demo walkthrough](docs/demo-script.md).
 
 ## CI gate and reproduction
 

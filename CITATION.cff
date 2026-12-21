@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this software, cite MCP Injection Arena."
-title: "MCP Injection Arena"
+message: "If you use this software, cite MCP PolicyCheck."
+title: "MCP PolicyCheck"
 type: software
 authors:
   - name: "MCP Injection Arena contributors"
 version: "0.1.0"
 license: Apache-2.0
-repository-code: "https://github.com/trungvt1108/MCP-Injection-Arena"
+repository-code: "https://github.com/trungvt1108/MCP-PolicyCheck"

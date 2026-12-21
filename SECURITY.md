@@ -1,6 +1,6 @@
-# Security Policy
+# MCP PolicyCheck Security Policy
 
-The public edition runs clean workflows with deterministic local fixture
+MCP PolicyCheck runs clean workflows with deterministic local fixture
 servers and synthetic data. Use the private reporting channel for vulnerabilities
 in the framework or findings relevant to its historical research.
 

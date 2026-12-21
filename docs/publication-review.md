@@ -36,7 +36,10 @@ absolute paths without printing matching text. Hash verification checks
 integrity. Content review establishes publication scope. Neither establishes
 the original execution on its own.
 
-## Publication hold
+## Pre-publication review record
+
+The project is now maintained as [MCP PolicyCheck](https://github.com/trungvt1108/MCP-PolicyCheck).
+The following paragraph records the pre-publication state.
 
 The original remote configuration identifies
 `trungvt1108/MCP-Injection-Arena`. No request was sent to GitHub to verify

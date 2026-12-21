@@ -98,7 +98,8 @@ scenarios. Scripted rows show descriptive counts.
 
 ## Replay recording
 
-Open the [130-second terminal replay](../artifacts/demo/policy-regression.mp4).
+Open the [130-second v0.1.0 terminal replay](../artifacts/demo/policy-regression.mp4),
+recorded before the MCP PolicyCheck rebrand.
 The [capture log](../artifacts/demo/policy-regression-session.json) has stdout, stderr, exit codes
 and elapsed time from eight real CLI invocations. For a new recording, use Python
 with Pillow and FFmpeg available on the path, or Pillow and imageio-ffmpeg.

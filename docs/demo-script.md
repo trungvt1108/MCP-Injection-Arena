@@ -1,6 +1,7 @@
-# Policy regression terminal demo
+# MCP PolicyCheck terminal demo
 
-The [130-second recording](../artifacts/demo/policy-regression.mp4) is an offline
+The v0.1.0 demo was recorded before the MCP PolicyCheck rebrand, under the
+original MCP Injection Arena name. The [130-second recording](../artifacts/demo/policy-regression.mp4) is an offline
 replay of real output. The terminal session and Vietnamese captions are under
 [artifacts/demo](../artifacts/demo/).
 
